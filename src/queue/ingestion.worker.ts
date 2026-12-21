@@ -6,7 +6,7 @@ export const startWorker = () => {
     return new Worker(
         "ingestion",
         async (job) => {
-            await processDocument(job.data.documentId);
+           await processDocument(job.data.documentId, job);
         },
         {
             connection: {
